@@ -93,7 +93,7 @@ Works in current desktop browsers. Phones and tablets can paint with touch, but 
 
 ## Licence and credits
 
-MIT, see [LICENSE](LICENSE). Built by [JAS.BLACK](https://jas.black).
+MIT with the Commons Clause, see [LICENSE](LICENSE): free to use, including on commercial work, but not to be sold or built into a paid product. Built by [JAS.BLACK](https://jas.black).
 
 - [three.js](https://threejs.org) r128, MIT.
 - [MediaPipe Tasks Vision](https://github.com/google-ai-edge/mediapipe) hand landmarker, Apache 2.0, loaded on demand.
