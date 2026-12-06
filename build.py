@@ -20,7 +20,7 @@ CSP = ("default-src 'self'; "
        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
        "font-src https://fonts.gstatic.com; "
        "img-src 'self' data: blob:; media-src 'self' blob: mediastream:; "
-       "connect-src 'self' data: blob: https://cdn.jsdelivr.net https://storage.googleapis.com; "
+       "connect-src 'self' data: blob: https://cdn.jsdelivr.net https://storage.googleapis.com https://jas.black https://app.kit.com; "
        "worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'")
 
 
@@ -36,6 +36,7 @@ def build():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)){{var vm=document.querySelector("meta[name=viewport]");if(vm&&!/maximum-scale/.test(vm.content))vm.content+=",maximum-scale=1"}}</script>
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
 <title>Spray - JAS.BLACK</title>
 <meta name="description" content="A 3D graffiti wall studio in the browser: real spray caps, paint markers, image guides, auto paint and time-lapse export.">
