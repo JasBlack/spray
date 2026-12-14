@@ -260,6 +260,9 @@ function wireUI(){
   $('#hidePanel').onclick = togglePanel; $('#showPanel').onclick = togglePanel;
   // console keys: record, guide, full screen, theme, slider fill
   $('#recKey').onclick = () => $('#recBtn').click();
+  // templates: ready-made pieces to trace, placed like a dropped image
+  $('#tplFresh img').src = makeSampleImage().toDataURL('image/png');
+  $('#tplFresh').onclick = () => addImage(makeSampleImage());
   $('#guideKey').onclick = () => { const t = document.querySelector('#tabs [data-tab=more]'); if (t) t.click(); if ($('#panel').hidden) togglePanel(); };
   if (!document.fullscreenEnabled) $('#fsKey').hidden = true;
   $('#fsKey').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});

@@ -73,10 +73,8 @@ async function defaultYard(){
   new Wall({id:'w-hoard', type:'hoarding', mat:'hoarding', w:4.88, h:2.44, x:-8.2, z:2.6, rot:.62});
   new Wall({id:'w-block', type:'wall', mat:'cinder_paint', w:5, h:2.6, x:8, z:2.4, rot:-.6});
   new Wall({id:'w-train', type:'train', mat:'steel_train', w:13, h:2.6, x:2, z:-9, rot:0});
-  try { await Promise.race([document.fonts.load('172px Bungee'), new Promise(r => setTimeout(r, 1500))]); } catch (e) {}
-  const L = new Layer(makeSampleImage(), main, main.w/2, 1.65); L.hgt = 2.3;
-  try { processLayer(L); } catch (e) { console.error(e); L.remove(); }
-  walls.forEach(drawWallGuide); setLighting('day'); selectLayer(L.data ? L : null); renderLayers();
+  // the yard starts blank; the FRESH sample lives under Images → Templates
+  walls.forEach(drawWallGuide); setLighting('day'); selectLayer(null); renderLayers();
 }
 async function restoreAutosave(){
   STORE.db = await idbOpen();
