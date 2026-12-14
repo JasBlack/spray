@@ -154,8 +154,8 @@ body.float footer#foot{display:none}
 @media (max-width:850px){body.dock main{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 40%}body.dock main:has(> #panel[hidden]){grid-template-rows:minmax(0,1fr)}body.dock #panel{order:2}}
 /* ---- phones and small tablets ---- */
 @supports (height:100dvh){html,body{height:100dvh}}
-@media (max-width:1100px){#guideKey .lbl{display:none}#guideKey{width:36px;padding:0}}
-@media (max-width:980px){.transport .lbl{display:none}.transport button{min-width:40px!important;padding:0 12px!important;font-size:14px!important}.transport #homeBtn{padding:0 16px!important}.rec-dot{margin:0}}
+#bar .ico{display:none}
+@media (max-width:1100px){.transport .lbl{display:none}.transport button{min-width:40px!important;padding:0 12px!important;font-size:14px!important}.transport #homeBtn{padding:0 16px!important}.rec-dot{margin:0}}
 @media (max-width:900px){
   body.dock{padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));gap:8px}
   #bar{height:auto;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand transport right" "modes modes modes";row-gap:8px;column-gap:8px;padding:0}
@@ -167,6 +167,7 @@ body.float footer#foot{display:none}
   #bar .transport{grid-area:transport;justify-content:center;gap:6px}
   #bar .hr{grid-area:right;gap:6px}
   #bar .hr .lbl{display:none}
+  #bar .hr .ico{display:inline}
   #bar .transport button,#bar .hr button{height:32px!important;min-width:32px!important;width:auto;padding:0 10px!important;font-size:15px!important}
   #bar .transport #homeBtn{padding:0 14px!important}
   body:has(#panel:not([hidden])) #hidePanel{background:var(--accent);color:#0b0b0c;border-color:#24bc62;box-shadow:0 2px 0 #13743c}
