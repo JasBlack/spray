@@ -232,7 +232,8 @@ body.float footer#foot{display:none}
 
 /* ---------- family top bar (Dec 2026): every top key 34 px tall, 10 px type, label centred; icon keys 34 x 34
    with the same SVG drawings in every tool; the eye last on the right, in the same tile (32 / 24 on phones) ---------- */
-#bar button{height:34px;font-size:10px;align-items:center;justify-content:center}
+#bar button{height:34px;font-size:10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+#bar .rec-dot{margin:0}
 #bar .icon-key{width:34px;min-width:34px;padding:0}
 #bar .icon-key svg{width:14px;height:14px;display:block}
 @media (max-width:600px){#bar button{height:32px}#bar .icon-key{width:32px;min-width:32px}}
