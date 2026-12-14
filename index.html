@@ -373,8 +373,8 @@ a.jb-mi:hover,a.jb-mi:focus-visible{background:var(--key,#222326);outline:none}
     <section data-tab="paint">
       <h2>Colour <span>keys 1–9</span></h2>
       <div class="current">
-        <input type="color" id="colorPick" value="#ffec4d" aria-label="Custom colour">
-        <div style="flex:1;min-width:0"><div id="colorName">Lemon</div><div id="colorHex">#FFEC4D</div></div>
+        <input type="color" id="colorPick" value="#39ff14" aria-label="Custom colour">
+        <div style="flex:1;min-width:0"><div id="colorName">Neon Green</div><div id="colorHex">#39FF14</div></div>
         <button class="ghost" id="pickBtn" title="Pick a colour off the wall (I, or Alt + click)">Pick</button>
       </div>
       <div class="swatches" id="palette"></div>
@@ -527,7 +527,7 @@ a.jb-mi:hover,a.jb-mi:focus-visible{background:var(--key,#222326);outline:none}
   <canvas id="gl" aria-label="3D yard of walls. Hold the left mouse button to spray."></canvas>
   <div id="hud">
   <span class="dot" id="hudDot"></span>
-  <span id="hudCap">NY Fat</span>
+  <span id="hudCap">Astro Fat</span>
   <span><span class="k">dist</span> <span id="hudDist">12.0cm</span></span>
   <span class="hide-s"><span class="k">⌀</span> <span id="hudW">1.6cm</span></span>
   <span class="hide-s"><span class="k" id="hudPK">psi</span></span><span class="meter hide-s"><i id="hudP" style="width:100%"></i></span>
@@ -1425,7 +1425,7 @@ const PALETTE = [
   ['Olive','#6d6b2a'],['Sand','#d9c28f'],['Peach','#ffc7a8'],['Skin','#e9b48f'],['Caramel','#c07a3e'],['Rust','#a3471c'],['Brown','#6b3b1f'],['Chocolate','#3a2216'],['Neon Orange','#ff6a00'],
 ];
 
-const S = { tool:'spray', cap:4, marker:2, hex:'#ffec4d', colorName:'Lemon', dist:.135, flow:.9, erase:false, drips:true, dripAmt:.3, aim:true, sound:true, volume:.55, fan:0, mode:'paint' };
+const S = { tool:'spray', cap:5, marker:2, hex:'#39ff14', colorName:'Neon Green', dist:.135, flow:.9, erase:false, drips:true, dripAmt:.3, aim:true, sound:true, volume:.55, fan:0, mode:'paint' };
 
 class Painter {
   constructor(name){
@@ -2436,7 +2436,9 @@ let recent = [], selWall = null, lastWall = null;
 // put the camera square in front of the last wall that was painted (or the first wall)
 function goHome(smoothMove){
   const W = (lastWall && !lastWall.disposed) ? lastWall : walls[0]; if (!W) return;
-  const r = Math.max(W.w / camera.aspect, W.h) * 1.15 / 2 / Math.tan(camera.fov * Math.PI / 360);
+  // landscape screens fit the whole wall; portrait screens (phones) fit its height, so you start close and look along it
+  const span = camera.aspect < 1 ? W.h : Math.max(W.w / camera.aspect, W.h);
+  const r = span * 1.15 / 2 / Math.tan(camera.fov * Math.PI / 360);
   flyTo(W.toWorld(W.w/2, Math.min(W.h/2, 1.7), 0), W.rot, .06, clamp(r, 2, 40), smoothMove);
 }
 function setColor(h, name){
@@ -3271,7 +3273,7 @@ async function boot(){
   await msg('Loading your spray can…'); loadCanAssets(); me.avatar = makeAvatar(null); me.setColor(S.hex);
   await msg('Laying the yard…'); buildYard(); setLighting('day');
   await msg('Building the controls…');
-  wireUI(); setTool('spray'); selectCap(4); setColor('#ffec4d', 'Lemon'); recent = []; renderRecent(); setDist(.135); setMode('paint');
+  wireUI(); setTool('spray'); selectCap(5); setColor('#39ff14', 'Neon Green'); recent = []; renderRecent(); setDist(.135); setMode('paint');
   if (window.innerWidth <= 720){ $('#panel').hidden = true; $('#showPanel').hidden = false; }
   await msg('Opening your yard…');
   let restored = false;

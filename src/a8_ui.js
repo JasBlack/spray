@@ -5,7 +5,9 @@ let recent = [], selWall = null, lastWall = null;
 // put the camera square in front of the last wall that was painted (or the first wall)
 function goHome(smoothMove){
   const W = (lastWall && !lastWall.disposed) ? lastWall : walls[0]; if (!W) return;
-  const r = Math.max(W.w / camera.aspect, W.h) * 1.15 / 2 / Math.tan(camera.fov * Math.PI / 360);
+  // landscape screens fit the whole wall; portrait screens (phones) fit its height, so you start close and look along it
+  const span = camera.aspect < 1 ? W.h : Math.max(W.w / camera.aspect, W.h);
+  const r = span * 1.15 / 2 / Math.tan(camera.fov * Math.PI / 360);
   flyTo(W.toWorld(W.w/2, Math.min(W.h/2, 1.7), 0), W.rot, .06, clamp(r, 2, 40), smoothMove);
 }
 function setColor(h, name){
